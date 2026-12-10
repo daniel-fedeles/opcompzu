@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Fix the options flow on current Home Assistant versions and reload the integration after saving options.
+
 ## 0.1.3
 
 - Add the “Charge now” / “Încarcă acum” binary sensor, on only during the cheapest configured charging window for the current delivery day.
