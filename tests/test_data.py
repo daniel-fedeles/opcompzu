@@ -17,6 +17,7 @@ cheapest_window = _DATA.cheapest_window
 parse_csv_prices = _DATA.parse_csv_prices
 parse_price = _DATA.parse_price
 wholesale_cost_lei = _DATA.wholesale_cost_lei
+window_contains = _DATA.window_contains
 
 
 class ParseTests(unittest.TestCase):
@@ -67,6 +68,24 @@ class RecommendationTests(unittest.TestCase):
 
     def test_missing_prices_have_no_recommendation(self):
         self.assertIsNone(cheapest_window([], 1))
+
+    def test_window_contains_current_interval_and_excludes_end(self):
+        start = _DATA.datetime(2026, 12, 10, 10, tzinfo=timezone.utc)
+        window = [PricePoint(start, 1), PricePoint(start + timedelta(hours=1), 2)]
+        self.assertTrue(window_contains(window, start + timedelta(minutes=30)))
+        self.assertTrue(window_contains(window, start + timedelta(hours=1, minutes=30)))
+        self.assertFalse(window_contains(window, start - timedelta(seconds=1)))
+        self.assertFalse(window_contains(window, start + timedelta(hours=2)))
+
+    def test_window_membership_handles_repeated_dst_hour_by_utc(self):
+        points = parse_csv_prices(
+            "Interval;Price 60 min\n" + "".join(f"{i};{i}\n" for i in range(1, 26)),
+            date(2026, 10, 25),
+        )
+        window = points[2:4]
+        self.assertTrue(window_contains(window, points[2].start.astimezone(timezone.utc) + timedelta(minutes=30)))
+        self.assertTrue(window_contains(window, points[3].start.astimezone(timezone.utc) + timedelta(minutes=30)))
+        self.assertFalse(window_contains(window, points[4].start.astimezone(timezone.utc)))
 
 
 if __name__ == "__main__":
