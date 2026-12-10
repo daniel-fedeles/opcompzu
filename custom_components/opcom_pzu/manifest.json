@@ -1,13 +1,17 @@
 {
   "domain": "opcom_pzu",
   "name": "OPCOM PZU",
-  "categories": ["energy.energy_prices"],
-  "codeowners": ["@daniel-fedeles"],
+  "categories": [
+    "energy.energy_prices"
+  ],
+  "codeowners": [
+    "@daniel-fedeles"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/daniel-fedeles/opcompzu#readme",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/daniel-fedeles/opcompzu/issues",
   "requirements": [],
-  "version": "0.1.6"
+  "version": "0.1.7"
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7
+
+- Use Home Assistant's supported `any` step for the optional contract price selector.
+- Fix selector validation that prevented the integration from loading on Home Assistant 2026.12.
+
 ## 0.1.6
 
 - Fix the integration manifest so Home Assistant Hassfest accepts it.

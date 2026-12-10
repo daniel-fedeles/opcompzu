@@ -45,7 +45,7 @@ _CONTRACT_PRICE_SELECTOR = selector.NumberSelector(
     selector.NumberSelectorConfig(
         min=0.01,
         max=10,
-        step=0.00001,
+        step="any",
         mode=selector.NumberSelectorMode.BOX,
     )
 )
