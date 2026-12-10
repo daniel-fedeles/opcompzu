@@ -26,6 +26,7 @@ Add **OPCOM PZU** under Settings → Devices & services → Add integration. Set
 
 ## Entities
 
+- **Încarcă acum** (binary sensor): `on` during the cheapest contiguous window for the current delivery day, based on the configured charging duration; `off` at other times. It is unavailable when today's PZU prices or a valid window are missing. This is advice only and never controls a charger.
 - Current PZU wholesale price (lei/MWh), when a current-day series is available.
 - Next available PZU interval (lei/MWh).
 - Cheapest continuous window tomorrow (start time; price details and interval list in attributes).
@@ -34,6 +35,8 @@ Add **OPCOM PZU** under Settings → Devices & services → Add integration. Set
 - Last successful data update.
 
 Tomorrow's PZU results may not be available until OPCOM publishes them. Until then, recommendation entities remain unavailable; the integration does not substitute guesses.
+
+The binary sensor evaluates today's prices. It may remain `off` if the day's cheapest window has already passed; it does not predict whether a later, unpublished delivery day will be cheaper.
 
 ## Development
 

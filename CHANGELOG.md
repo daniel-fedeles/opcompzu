@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Add the “Charge now” / “Încarcă acum” binary sensor, on only during the cheapest configured charging window for the current delivery day.
+- Refresh the sensor state every minute so its on/off boundary is not delayed by price polling.
+
 ## 0.1.2
 
 - Fix Home Assistant 2026 config form schema serialization for the optional contract price.
