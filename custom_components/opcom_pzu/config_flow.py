@@ -6,6 +6,7 @@ import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.core import callback
+from homeassistant.helpers import selector
 
 from .const import CONF_CHARGER_POWER, CONF_CONTRACT_PRICE, CONF_DURATION, DEFAULT_DURATION, DEFAULT_POWER, DOMAIN
 
@@ -30,7 +31,9 @@ class OpcomPzuConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 {
                     vol.Required(CONF_DURATION, default=DEFAULT_DURATION): vol.All(vol.Coerce(int), vol.Range(min=1, max=12)),
                     vol.Required(CONF_CHARGER_POWER, default=DEFAULT_POWER): vol.All(vol.Coerce(float), vol.Range(min=0.1, max=50)),
-                    vol.Optional(CONF_CONTRACT_PRICE): vol.Any("", vol.All(vol.Coerce(float), vol.Range(min=0.01, max=10))),
+                    _contract_price_key(): selector.NumberSelector(
+                        selector.NumberSelectorConfig(min=0.01, max=10, step=0.00001, mode=selector.NumberSelectorMode.BOX)
+                    ),
                 }
             ),
         )
@@ -38,14 +41,11 @@ class OpcomPzuConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     @staticmethod
     @callback
     def async_get_options_flow(config_entry):
-        return OpcomPzuOptionsFlow(config_entry)
+        return OpcomPzuOptionsFlow()
 
 
-class OpcomPzuOptionsFlow(config_entries.OptionsFlow):
+class OpcomPzuOptionsFlow(config_entries.OptionsFlowWithReload):
     """Manage integration options."""
-
-    def __init__(self, config_entry):
-        self.config_entry = config_entry
 
     async def async_step_init(self, user_input=None):
         if user_input is not None:
@@ -57,7 +57,16 @@ class OpcomPzuOptionsFlow(config_entries.OptionsFlow):
                 {
                     vol.Required(CONF_DURATION, default=current.get(CONF_DURATION, DEFAULT_DURATION)): vol.All(vol.Coerce(int), vol.Range(min=1, max=12)),
                     vol.Required(CONF_CHARGER_POWER, default=current.get(CONF_CHARGER_POWER, DEFAULT_POWER)): vol.All(vol.Coerce(float), vol.Range(min=0.1, max=50)),
-                    vol.Optional(CONF_CONTRACT_PRICE, default=current.get(CONF_CONTRACT_PRICE) or ""): vol.Any("", vol.All(vol.Coerce(float), vol.Range(min=0.01, max=10))),
+                    _contract_price_key(current.get(CONF_CONTRACT_PRICE)): selector.NumberSelector(
+                        selector.NumberSelectorConfig(min=0.01, max=10, step=0.00001, mode=selector.NumberSelectorMode.BOX)
+                    ),
                 }
             ),
         )
+
+
+def _contract_price_key(value=None):
+    """Build an optional field while suggesting an existing price if set."""
+    if value is None:
+        return vol.Optional(CONF_CONTRACT_PRICE)
+    return vol.Optional(CONF_CONTRACT_PRICE, description={"suggested_value": value})
