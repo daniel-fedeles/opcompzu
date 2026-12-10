@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Prevent an unfinished setup form from blocking later configuration attempts.
+
 ## 0.1.0
 
 - Initial local implementation of OPCOM PZU price ingestion and cheapest charging-window sensors.
