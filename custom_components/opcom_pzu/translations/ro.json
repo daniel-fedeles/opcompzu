@@ -25,6 +25,9 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "charge_now": {"name": "Încarcă acum"}
+    },
     "sensor": {
       "current": {"name": "Preț PZU curent"},
       "next": {"name": "Următorul preț PZU"},

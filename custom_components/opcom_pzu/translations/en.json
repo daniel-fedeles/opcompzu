@@ -25,6 +25,9 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "charge_now": {"name": "Charge now"}
+    },
     "sensor": {
       "current": {"name": "Current PZU price"},
       "next": {"name": "Next PZU price"},
