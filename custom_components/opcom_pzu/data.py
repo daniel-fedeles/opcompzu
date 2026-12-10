@@ -102,6 +102,17 @@ def cheapest_window(points: list[PricePoint], duration_hours: int) -> list[Price
     return min(candidates, key=lambda window: sum(point.price_lei_mwh for point in window) / len(window), default=None)
 
 
+def window_contains(window: list[PricePoint] | None, now: datetime) -> bool:
+    """Return whether now is inside any delivery interval in a window."""
+    if not window:
+        return False
+    now_utc = now.astimezone(UTC)
+    return any(
+        point.start.astimezone(UTC) <= now_utc < point.start.astimezone(UTC) + timedelta(hours=1)
+        for point in window
+    )
+
+
 def wholesale_cost_lei(points: list[PricePoint], power_kw: float) -> float:
     """Estimate wholesale energy value for 60-minute intervals only."""
     return sum(point.price_lei_mwh / 1000 * power_kw for point in points)

@@ -15,7 +15,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from .api import OpcomApi
 from .const import CONF_CHARGER_POWER, CONF_CONTRACT_PRICE, CONF_DURATION, DEFAULT_POWER, DEFAULT_DURATION, DOMAIN, SCAN_INTERVAL
 
-PLATFORMS: list[Platform] = [Platform.SENSOR]
+PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR]
 _LOGGER = logging.getLogger(__name__)
 OPCOM_TZ = ZoneInfo("Europe/Berlin")
 
