@@ -1,7 +1,6 @@
 {
   "domain": "opcom_pzu",
   "name": "OPCOM PZU",
-  "homeassistant": "2026.9.0",
   "categories": ["energy.energy_prices"],
   "codeowners": ["@daniel-fedeles"],
   "config_flow": true,
@@ -10,5 +9,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/daniel-fedeles/opcompzu/issues",
   "requirements": [],
-  "version": "0.1.5"
+  "version": "0.1.6"
 }
