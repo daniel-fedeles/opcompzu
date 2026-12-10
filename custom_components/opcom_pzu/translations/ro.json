@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "OPCOM PZU",
+        "description": "Afișează prețurile angro PZU din România și intervalul recomandat pentru încărcare. Prețul contractului este opțional și trebuie să corespundă facturii tale.",
+        "data": {
+          "charging_duration": "Durata încărcării (ore)",
+          "charger_power_kw": "Puterea încărcătorului (kW)",
+          "contract_price": "Preț final fix opțional din contract (lei/kWh)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opțiuni OPCOM PZU",
+        "data": {
+          "charging_duration": "Durata încărcării (ore)",
+          "charger_power_kw": "Puterea încărcătorului (kW)",
+          "contract_price": "Preț final fix opțional din contract (lei/kWh)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current": {"name": "Preț PZU curent"},
+      "next": {"name": "Următorul preț PZU"},
+      "recommendation": {"name": "Începutul celui mai ieftin interval"},
+      "wholesale_cost": {"name": "Cost angro estimat al încărcării"},
+      "contract_cost": {"name": "Cost estimat la tariful fix din contract"},
+      "updated": {"name": "Ultima actualizare reușită"}
+    }
+  }
+}

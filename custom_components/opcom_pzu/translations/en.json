@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "OPCOM PZU",
+        "description": "Show Romanian day-ahead wholesale prices and the cheapest charging window. Any contract price is optional and must match your bill.",
+        "data": {
+          "charging_duration": "Charging duration (hours)",
+          "charger_power_kw": "Charger power (kW)",
+          "contract_price": "Optional flat final contract price (lei/kWh)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "OPCOM PZU options",
+        "data": {
+          "charging_duration": "Charging duration (hours)",
+          "charger_power_kw": "Charger power (kW)",
+          "contract_price": "Optional flat final contract price (lei/kWh)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current": {"name": "Current PZU price"},
+      "next": {"name": "Next PZU price"},
+      "recommendation": {"name": "Cheapest charging window starts"},
+      "wholesale_cost": {"name": "Estimated wholesale charging cost"},
+      "contract_cost": {"name": "Estimated flat contract cost"},
+      "updated": {"name": "Last successful update"}
+    }
+  }
+}
