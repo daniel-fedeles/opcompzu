@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Fix Home Assistant 2026 config form schema serialization for the optional contract price.
+
 ## 0.1.1
 
 - Prevent an unfinished setup form from blocking later configuration attempts.
