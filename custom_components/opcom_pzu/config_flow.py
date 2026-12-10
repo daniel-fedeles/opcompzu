@@ -30,7 +30,7 @@ class OpcomPzuConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 {
                     vol.Required(CONF_DURATION, default=DEFAULT_DURATION): vol.All(vol.Coerce(int), vol.Range(min=1, max=12)),
                     vol.Required(CONF_CHARGER_POWER, default=DEFAULT_POWER): vol.All(vol.Coerce(float), vol.Range(min=0.1, max=50)),
-                    vol.Optional(CONF_CONTRACT_PRICE): vol.Any(None, "", vol.All(vol.Coerce(float), vol.Range(min=0.01, max=10))),
+                    vol.Optional(CONF_CONTRACT_PRICE): vol.Any("", vol.All(vol.Coerce(float), vol.Range(min=0.01, max=10))),
                 }
             ),
         )
@@ -57,7 +57,7 @@ class OpcomPzuOptionsFlow(config_entries.OptionsFlow):
                 {
                     vol.Required(CONF_DURATION, default=current.get(CONF_DURATION, DEFAULT_DURATION)): vol.All(vol.Coerce(int), vol.Range(min=1, max=12)),
                     vol.Required(CONF_CHARGER_POWER, default=current.get(CONF_CHARGER_POWER, DEFAULT_POWER)): vol.All(vol.Coerce(float), vol.Range(min=0.1, max=50)),
-                    vol.Optional(CONF_CONTRACT_PRICE, default=current.get(CONF_CONTRACT_PRICE)): vol.Any(None, "", vol.All(vol.Coerce(float), vol.Range(min=0.01, max=10))),
+                    vol.Optional(CONF_CONTRACT_PRICE, default=current.get(CONF_CONTRACT_PRICE) or ""): vol.Any("", vol.All(vol.Coerce(float), vol.Range(min=0.01, max=10))),
                 }
             ),
         )
